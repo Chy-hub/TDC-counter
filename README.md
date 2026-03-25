@@ -23,6 +23,16 @@
 * 版本：Qt5.12.12 ，Qwt-6.2.0
 * 编译项目时，lib 文件夹下的 dll 需要放置在运行目录下，或者确保其在系统环境变量目录中
 
+## 项目结构
+* `main.cpp`：Qt 应用入口，创建并显示主窗口 `Widget`
+* `TDC-counter.pro`：工程文件，声明依赖的 Qt 模块、Qwt 库与硬件驱动，收录全部源码、表单和资源
+* `include/`：硬件厂商与第三方接口头文件（Acqiris TDC、VISA、Qwt、Thorlabs）以及项目公共头
+* `lib/`：随项目分发的二进制依赖（AqDrv4、VISA、TLTSP、Qwt 库及相关 dll），需放在运行目录或系统路径
+* `sources/`：核心算法与数据处理函数（TDC 配置、单道/符合计数、直方图、数据合并等）
+* `tools/`：硬件通信与通用组件（采集线程、仪器控制封装、统计通道、可复制数码管、状态指示灯等）
+* `ui/`：Qt 窗口实现与 .ui 表单（主窗口与测试、符合计数、直方图、统计、外部扩展等子界面）
+* `resources/`：图标与 Qt 资源清单 `pic.qrc`，以及 Acqiris 设备手册等附件
+
 ### UI Classes
 * Widget: 主窗口
 * TestWidget: 测试窗口
